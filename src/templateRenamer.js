@@ -37,6 +37,8 @@ export async function renameTemplateFiles(zip, nameRules){
         if(newPath.endsWith(".settings.gradle")){
             let content = buf.toString("utf-8");
             content = content.replaceAll("MultiLoader-Template", nameRules.name.replace(/ /g, "-"));
+
+            buf = Buffer.from(content, "utf8");
         }
 
         // gradle.properties
