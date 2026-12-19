@@ -1,95 +1,124 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Mod Template Generator</title>
+    <title>McTemplates — Minecraft mod starter</title>
+    <meta name="description" content="Create a personalized MultiLoader mod template. Enter your project details and download a ready-to-edit ZIP." />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121713" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/stylesheets/main.css" />
   </head>
   <body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M7 7h10v10" />
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+    </svg>
+
     <div class="page">
-      <header>
-        <div class="hero">
-          <span class="badge">Template Builder</span>
-          <h1>Generate a fresh mod template in seconds.</h1>
-          <p class="lead">
-            Fill in the essentials below and the generator will package a ready-to-edit template
-            with your identifiers already wired up. Keep this page open as a launch pad for new
-            mods.
-          </p>
-        </div>
-        <p class="tagline">
-          Lightweight UI, heavy lift. Export a zipped starter kit without leaving this dashboard.
-        </p>
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="McTemplates home">
+          <svg class="brand-mark" viewBox="0 0 36 40" fill="none" aria-hidden="true">
+            <path d="m18 2 16 9v18l-16 9L2 29V11Z" fill="#24583f" />
+            <path d="m18 2 16 9-16 9L2 11Z" fill="#91bb76" />
+            <path d="M18 20v18L2 29V11Z" fill="#43815a" />
+            <path d="m10 6 16 9v9l-8 5v-9L2 11Z" fill="#f6f7f2" fill-opacity=".16" />
+          </svg>
+          <span>McTemplates<span class="brand-dot">.</span></span>
+        </a>
+        <a class="source-link" href="https://github.com/jaredlll08/MultiLoader-Template" target="_blank" rel="noopener noreferrer">
+          <span>View base template</span>
+          <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg>
+        </a>
       </header>
 
-      <section class="grid">
-        <form class="card stack reveal" id="templateForm">
-          <h2>Template Inputs</h2>
-          <div>
-            <label for="group">Group / Package Namespace</label>
-            <input id="group" name="group" placeholder="com.example.yourmod" autocomplete="off" required />
-          </div>
-          <div>
-            <label for="modName">Mod Name</label>
-            <input id="modName" name="name" placeholder="New Mod" autocomplete="off" required />
-          </div>
-          <div>
-            <label for="modId">Mod ID</label>
-            <input id="modId" name="id" placeholder="newmod" autocomplete="off" required />
-          </div>
-          <div>
-            <label for="version">Template Version</label>
-            <select id="version" name="version">
-              <option value="">Loading versions...</option>
-            </select>
-          </div>
-          <div class="cta">
-            <button type="submit" id="downloadBtn">Download Template</button>
-            <span class="status" id="statusText">Ready to package your template.</span>
-          </div>
-        </form>
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <h1 id="page-title">Less setup. <span>More modding.</span></h1>
+          <p class="intro-copy">Your own MultiLoader project, with the details already filled in.</p>
+        </section>
 
-        <div class="card info reveal">
-          <h2>Template Notes</h2>
-          <p>
-            A simple website that instantly generates a ready-to-build MultiLoader mod project from <a href="https://github.com/jaredlll08/MultiLoader-Template" target="_blank">jaredlll08's MultiLoader-Template</a> by letting you enter your mod name, mod ID, and group identifier, then automatically handling all required renaming and package/path updates for you.
-          </p>
-          <p>
-            Based on the original MultiLoader-Template by jaredlll08 on GitHub, with full credit to the OP for creating and maintaining the base template.
-          </p>
-          <div class="info-list">
-            <div><span class="pill">group</span>The Group Name for your mod.
-              See <a href="https://docs.oracle.com/javase/tutorial/java/package/namingpkgs.html" target="_blank">Java Package Naming</a>.</div>
-            <div><span class="pill">mod id</span>The Mod ID for your mod. Should be a short, lowercase identifier without spaces.</div>
-            <div><span class="pill">mod name</span>Your Mods new name. This can be whatever you want it to be.</div>
-            <div><span class="pill">version</span>The MultiLoader-Template branch version to download.</div>
-          </div>
+        <div class="workspace">
+          <form class="project-form" id="templateForm" aria-label="Project details">
+            <div class="fields">
+              <div class="field">
+                <label for="modName">Mod name</label>
+                <input id="modName" name="name" placeholder="My Awesome Mod" autocomplete="off" required />
+              </div>
+              <div class="field">
+                <label for="modId">Mod ID</label>
+                <input class="mono" id="modId" name="id" placeholder="myawesomemod" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="id-hint" required />
+                <p class="field-hint" id="id-hint">Lowercase, without spaces.</p>
+              </div>
+              <div class="field field-wide">
+                <label for="group">Package namespace</label>
+                <input class="mono" id="group" name="group" placeholder="com.example.myawesomemod" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="group-hint" required />
+                <p class="field-hint" id="group-hint">Your Java package. <a href="https://docs.oracle.com/javase/tutorial/java/package/namingpkgs.html" target="_blank" rel="noopener noreferrer">Naming guide <span aria-hidden="true">↗</span></a></p>
+              </div>
+              <div class="field field-wide">
+                <label for="version">Template version</label>
+                <select class="mono" id="version" name="version" aria-describedby="version-hint">
+                  <option value="">Loading versions…</option>
+                </select>
+                <p class="field-hint" id="version-hint">Choose a MultiLoader template branch.</p>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="downloadBtn">
+                <svg class="icon" aria-hidden="true"><use href="#icon-download" /></svg>
+                <span id="downloadLabel">Download template</span>
+                <span class="button-format" aria-hidden="true">.zip</span>
+              </button>
+              <p class="status" id="statusText" role="status" aria-live="polite" aria-atomic="true">Fill in your details to get started.</p>
+            </div>
+          </form>
+
+          <aside class="project-preview" aria-label="Project preview">
+            <p class="preview-copy">Your identifiers and package paths, already set up.</p>
+
+            <div class="code-preview" aria-label="Live preview of your project properties">
+              <div class="code-header">
+                <span class="file-name"><span class="file-icon" aria-hidden="true"></span>gradle.properties</span>
+                <span class="live-label"><span aria-hidden="true"></span>Live preview</span>
+              </div>
+              <div class="code-lines">
+                <div><span class="line-number" aria-hidden="true">1</span><code><span class="code-key">mod_name</span><span class="code-equals">=</span><span id="previewName">My Awesome Mod</span></code></div>
+                <div><span class="line-number" aria-hidden="true">2</span><code><span class="code-key">mod_id</span><span class="code-equals">=</span><span id="previewId">myawesomemod</span></code></div>
+                <div><span class="line-number" aria-hidden="true">3</span><code><span class="code-key">group</span><span class="code-equals">=</span><span id="previewGroup">com.example.myawesomemod</span></code></div>
+              </div>
+            </div>
+
+            <ul class="included-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check" /></svg>Mod identifiers configured</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check" /></svg>Packages and paths renamed</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check" /></svg>Source files ready to edit</li>
+            </ul>
+
+            <div class="next-step">
+              <span class="next-step-label">Up next</span>
+              <p>Unzip. Open in your IDE. Make it happen.</p>
+            </div>
+          </aside>
         </div>
 
-        <div class="card reveal">
-          <h2>What You Get</h2>
-          <p class="lead">
-            A zip file containing your scaffolded mod, renamed using the values you provide. Open
-            it, tweak the content, and ship.
-          </p>
-          <div class="info-list">
-            <div><span class="pill">01</span>Pre-wired identifiers for the mod.</div>
-            <div><span class="pill">02</span>Standard folder structure.</div>
-            <div><span class="pill">03</span>Source files ready for edits.</div>
-          </div>
-        </div>
-      </section>
+        <p class="template-credit">Built on <a href="https://github.com/jaredlll08/MultiLoader-Template" target="_blank" rel="noopener noreferrer">MultiLoader-Template</a> by jaredlll08.</p>
+      </main>
 
-      <footer>
-        <span>Copyright © 2025 McTemplates - Richard Badouin. All rights reserved.</span>
-        <span>Built for fast mod scaffolding.</span>
+      <footer class="site-footer">
+        <span>&copy; 2025 McTemplates · Richard Badouin</span>
+        <span>A small tool for your next big idea.</span>
       </footer>
     </div>
 

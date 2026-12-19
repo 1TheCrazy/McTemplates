@@ -1,10 +1,25 @@
 const form = document.getElementById('templateForm');
 const statusText = document.getElementById('statusText');
 const downloadBtn = document.getElementById('downloadBtn');
+const downloadLabel = document.getElementById('downloadLabel');
 
-function setStatus(message, isError = false) {
+function setStatus(message, state = 'idle') {
   statusText.textContent = message;
-  statusText.style.color = isError ? '#ff8f6a' : '';
+  statusText.dataset.state = state;
+}
+
+for (const [inputId, previewId] of [
+  ['modName', 'previewName'],
+  ['modId', 'previewId'],
+  ['group', 'previewGroup']
+]) {
+  const input = document.getElementById(inputId);
+  const preview = document.getElementById(previewId);
+  const updatePreview = () => {
+    preview.textContent = input.value.trim() || input.placeholder;
+  };
+  input.addEventListener('input', updatePreview);
+  updatePreview();
 }
 
 async function downloadTemplate({ group, id, name, version }) {
@@ -41,20 +56,24 @@ form.addEventListener('submit', async (event) => {
   const version = formData.get('version').trim();
 
   if (!group || !id || !name) {
-    setStatus('Please fill out all fields before downloading.', true);
+    setStatus('Fill in all project details to continue.', 'error');
     return;
   }
 
   downloadBtn.disabled = true;
-  setStatus('Generating zip, hang tight...');
+  downloadBtn.setAttribute('aria-busy', 'true');
+  downloadLabel.textContent = 'Preparing template…';
+  setStatus('Packaging your project…');
 
   try {
     await downloadTemplate({ group, id, name, version });
-    setStatus('Template downloaded. You are ready to build!');
+    setStatus('Downloaded. Unzip it and start building.', 'success');
   } catch (error) {
-    setStatus(error.message, true);
+    setStatus(error.message, 'error');
   } finally {
     downloadBtn.disabled = false;
+    downloadBtn.removeAttribute('aria-busy');
+    downloadLabel.textContent = 'Download template';
   }
 });
 
